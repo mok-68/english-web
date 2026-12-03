@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef0f7">
+<title>Oxford 3000 · เกมเรียนคำศัพท์</title>
+<meta name="description" content="เรียนคำศัพท์ Oxford 3000 3,000 คำ ด้วยแฟลชการ์ด เกมเติมคำ ควิซ และเกมจับคู่ พร้อมคำอ่านไทย ประโยคตัวอย่าง และระบบติดตามพัฒนาการ">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="topbar">
+  <button class="brand" data-nav="home">
+    <span class="brand-mark">W</span>
+    <span class="brand-text">
+      <strong>WordQuest</strong>
+      <small>Oxford 3000™</small>
+    </span>
+  </button>
+  <div class="top-actions">
+    <div class="xp-pill" title="คะแนนสะสม">
+      <span class="bolt">⚡</span><span id="xpVal">0</span><span class="xp-unit">XP</span>
+    </div>
+    <button class="icon-btn" id="themeBtn" title="สลับโหมดสว่าง / หรี่ตา" aria-label="สลับโหมดสว่างหรือหรี่ตา">🌙</button>
+    <button class="icon-btn" data-nav="stats" title="ความคืบหน้า" aria-label="ความคืบหน้า">📊</button>
+    <button class="icon-btn" id="soundBtn" title="เปิด/ปิดเสียง" aria-label="เปิดหรือปิดเสียง">🔊</button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ================= HOME ================= -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hero-text">
+        <span class="kicker">CEFR A1–B2 · 3,000 คำ · คำอ่านไทย</span>
+        <h1>เรียนคำศัพท์<em>ให้สนุก</em><br>วันละนิดก็เก่งได้</h1>
+        <p>แฟลชการ์ด เติมคำ ควิซ และเกมจับคู่ — พร้อม IPA คำอ่านไทย ประโยคตัวอย่างสองภาษา และระบบติดตามว่าคำไหนยังพลาดอยู่</p>
+        <div class="hero-cta">
+          <button class="btn primary" data-mode="cards">เริ่มเล่นเลย</button>
+          <button class="btn ghost" data-nav="stats">ดูพัฒนาการ</button>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="wotd-card" id="wotd"></div>
+      </div>
+    </div>
+
+    <div class="panel goal-panel">
+      <div class="goal-left">
+        <div class="goal-icon">🎯</div>
+        <div class="goal-text">
+          <strong id="goalTitle">เป้าหมายวันนี้</strong>
+          <span class="muted" id="goalSub">ตอบให้ครบ 20 ข้อ</span>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="goalFill"></div></div>
+      <span class="counter" id="goalCount">0 / 20</span>
+    </div>
+
+    <div class="panel progress-panel">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+          <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="ring-label">
+          <strong id="knownCount">0</strong>
+          <span>คำที่รู้แล้ว</span>
+        </div>
+      </div>
+      <div class="progress-detail">
+        <h2>ความคืบหน้าของฉัน</h2>
+        <p class="muted" id="progressMsg">ยังไม่ได้เริ่ม — เลือกเกมสักอันแล้วไปกันเลย!</p>
+        <div class="level-bars" id="levelBars"></div>
+      </div>
+      <div class="stat-col">
+        <div class="stat"><span class="stat-num" id="statAcc">–</span><span class="stat-label">ความแม่นยำ</span></div>
+        <div class="stat"><span class="stat-num" id="statBest">0</span><span class="stat-label">สตรีคสูงสุด</span></div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>เลือกระดับคำศัพท์</h2>
+      <span class="muted">ใช้กับทุกโหมดเกม</span>
+    </div>
+    <div class="chips" id="homeLevels" role="group" aria-label="เลือกระดับคำศัพท์"></div>
+
+    <div class="section-head">
+      <h2>โหมดเกม</h2>
+      <span class="muted">4 เกม + คลังคำศัพท์</span>
+    </div>
+    <div class="modes">
+      <button class="mode-card" data-mode="cards">
+        <span class="mode-icon" data-tone="violet">🃏</span>
+        <strong>แฟลชการ์ด</strong>
+        <small>พลิกบัตร ดูคำแปล ฟังเสียง แล้วตัดสินใจว่ารู้หรือยังไม่รู้</small>
+        <span class="mode-tag">ทบทวน</span>
+      </button>
+      <button class="mode-card" data-mode="fill">
+        <span class="mode-icon" data-tone="mint">✍️</span>
+        <strong>เติมคำในช่องว่าง</strong>
+        <small>อ่านประโยคแล้วพิมพ์คำที่หายไปให้ถูก</small>
+        <span class="mode-tag">พิมพ์ตอบ</span>
+      </button>
+      <button class="mode-card" data-mode="quiz">
+        <span class="mode-icon" data-tone="amber">🎯</span>
+        <strong>ควิซ 4 ตัวเลือก</strong>
+        <small>จับเวลาตัวเอง ตอบให้ไว สะสมสตรีค</small>
+        <span class="mode-tag">ทายคำ</span>
+      </button>
+      <button class="mode-card" data-mode="match">
+        <span class="mode-icon" data-tone="rose">🔗</span>
+        <strong>จับคู่คำ</strong>
+        <small>จับคู่คำอังกฤษกับความหมายไทย 6 คู่ให้ไวที่สุด</small>
+        <span class="mode-tag">เกมเร็ว</span>
+      </button>
+      <button class="mode-card half" data-mode="browse">
+        <span class="mode-icon" data-tone="sky">📚</span>
+        <strong>คลังคำศัพท์</strong>
+        <small>ค้นหา 3,000 คำ พร้อม IPA คำอ่านไทย ทุกความหมายและประโยคตัวอย่าง</small>
+        <span class="mode-tag">ค้นหา</span>
+      </button>
+      <button class="mode-card half" data-mode="stats">
+        <span class="mode-icon" data-tone="violet">📊</span>
+        <strong>ความคืบหน้า & คำที่พลาด</strong>
+        <small>ดูความแม่นยำย้อนหลัง คำที่ต้องทบทวน และความสำเร็จที่ปลดล็อก</small>
+        <span class="mode-tag">พัฒนาการ</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= FLASHCARDS ================= -->
+  <section id="view-cards" class="view">
+    <div class="session-bar">
+      <button class="icon-btn" data-nav="home" aria-label="กลับหน้าหลัก">←</button>
+      <div class="progress-track"><div class="progress-fill" id="fcBar"></div></div>
+      <span class="counter" id="fcCount">1 / 20</span>
+    </div>
+
+    <div class="card-scene">
+      <div class="flashcard" id="fcCard">
+        <div class="face front">
+          <div class="face-top">
+            <span class="badge" id="fcLevel">A1</span>
+            <span class="pos" id="fcPos">n.</span>
+          </div>
+          <div class="word-block">
+            <h2 class="big-word" id="fcWord">word</h2>
+            <div class="ipa" id="fcIpa">/wɜːrd/</div>
+            <div class="read" id="fcRead">เวิร์ด</div>
+          </div>
+          <button class="speak-btn" id="fcSpeak" aria-label="ฟังเสียงคำนี้">🔊 ฟังเสียง</button>
+          <span class="flip-hint">กด Space หรือแตะบัตรเพื่อพลิก</span>
+        </div>
+        <div class="face back">
+          <div class="face-top">
+            <span class="badge" id="fcLevelB">A1</span>
+            <span class="back-word" id="fcWordB">word</span>
+          </div>
+          <div class="back-body">
+            <div class="meaning" id="fcMeaning">ความหมาย</div>
+            <div class="example" id="fcExample">
+              <p class="ex-en"></p>
+              <p class="ex-th"></p>
+            </div>
+            <div class="extra" id="fcExtra"></div>
+          </div>
+          <button class="speak-btn small" id="fcSpeakB" aria-label="ฟังเสียงประโยค">🔊 ฟังประโยค</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-actions">
+      <button class="btn danger" id="fcUnknown">ยังไม่รู้</button>
+      <button class="btn ghost" id="fcFlip">พลิกบัตร</button>
+      <button class="btn success" id="fcKnown">รู้แล้ว</button>
+    </div>
+    <p class="kbd-hint muted">คีย์ลัด: <b>Space</b> พลิก · <b>←</b> ยังไม่รู้ · <b>→</b> รู้แล้ว · <b>S</b> ฟังเสียง</p>
+  </section>
+
+  <!-- ================= FILL IN THE BLANK ================= -->
+  <section id="view-fill" class="view">
+    <div class="session-bar">
+      <button class="icon-btn" data-nav="home" aria-label="กลับหน้าหลัก">←</button>
+      <div class="progress-track"><div class="progress-fill" id="fillBar"></div></div>
+      <span class="counter" id="fillCount">1 / 20</span>
+    </div>
+
+    <div class="game-card">
+      <div class="game-head">
+        <h2>เติมคำที่หายไป</h2>
+        <span class="badge" id="fillLevel">A1</span>
+      </div>
+      <p class="fill-sentence" id="fillSentence"></p>
+      <p class="fill-trans" id="fillTh"></p>
+
+      <form id="fillForm" autocomplete="off">
+        <div class="input-row">
+          <input id="fillInput" type="text" spellcheck="false" autocomplete="off"
+                 autocapitalize="off" placeholder="พิมพ์คำตอบ…" aria-label="คำตอบ">
+          <button class="btn primary" type="submit" id="fillCheck">ตรวจ</button>
+        </div>
+      </form>
+
+      <div class="feedback" id="fillFeedback"></div>
+
+      <div class="game-foot">
+        <button class="btn ghost small" id="fillHint">💡 ขอคำใบ้</button>
+        <button class="btn primary" id="fillNext" hidden>ข้อต่อไป →</button>
+      </div>
+    </div>
+    <p class="kbd-hint muted">กด <b>Enter</b> เพื่อตรวจคำตอบ และ <b>Enter</b> อีกครั้งเพื่อไปข้อต่อไป</p>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="view-quiz" class="view">
+    <div class="session-bar">
+      <button class="icon-btn" data-nav="home" aria-label="กลับหน้าหลัก">←</button>
+      <div class="progress-track"><div class="progress-fill" id="qzBar"></div></div>
+      <span class="counter" id="qzCount">1 / 20</span>
+    </div>
+
+    <div class="game-card">
+      <div class="quiz-stats">
+        <span class="pill" id="qzMode" hidden></span>
+        <span>🔥 สตรีค <b id="qzStreak">0</b></span>
+        <span>✅ ถูก <b id="qzRight">0</b></span>
+        <span>⏱ <b id="qzTime">00:00</b></span>
+      </div>
+      <div id="qzQuestion"></div>
+      <div class="options" id="qzOptions"></div>
+      <div class="feedback" id="qzFeedback"></div>
+      <div class="game-foot">
+        <button class="btn primary" id="qzNext" hidden>ข้อต่อไป →</button>
+      </div>
+    </div>
+    <p class="kbd-hint muted">กด <b>1–4</b> เพื่อเลือกคำตอบ</p>
+  </section>
+
+  <!-- ================= MATCH ================= -->
+  <section id="view-match" class="view">
+    <div class="session-bar">
+      <button class="icon-btn" data-nav="home" aria-label="กลับหน้าหลัก">←</button>
+      <div class="progress-track"><div class="progress-fill" id="mtBar"></div></div>
+      <span class="counter" id="mtCount">0 / 6 คู่</span>
+    </div>
+
+    <div class="game-card">
+      <div class="game-head">
+        <h2>จับคู่คำกับความหมาย</h2>
+        <span class="counter" id="mtTime">00:00</span>
+      </div>
+      <p class="muted small-note">แตะคำอังกฤษ แล้วแตะความหมายไทยที่ตรงกัน</p>
+      <div class="match-grid">
+        <div class="match-col" id="mtLeft"></div>
+        <div class="match-col" id="mtRight"></div>
+      </div>
+      <div class="feedback" id="mtFeedback"></div>
+      <div class="game-foot">
+        <button class="btn primary" id="mtRestart">เริ่มชุดใหม่</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BROWSE ================= -->
+  <section id="view-browse" class="view">
+    <div class="browse-head">
+      <button class="icon-btn" data-nav="home" aria-label="กลับหน้าหลัก">←</button>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="bwSearch" type="search" placeholder="ค้นคำอังกฤษ หรือความหมายไทย…" autocomplete="off">
+      </div>
+    </div>
+    <div class="chips" id="bwChips" role="group" aria-label="กรองตามระดับ"></div>
+    <div class="list-meta"><span id="bwCount">0 คำ</span><span class="muted">แตะที่คำเพื่อดูรายละเอียด</span></div>
+    <div class="word-list" id="bwList"></div>
+    <div class="load-more"><button class="btn ghost" id="bwMore" hidden>โหลดเพิ่ม</button></div>
+  </section>
+
+  <!-- ================= STATS / PROGRESS ================= -->
+  <section id="view-stats" class="view">
+    <div class="session-bar">
+      <button class="icon-btn" data-nav="home" aria-label="กลับหน้าหลัก">←</button>
+      <h2 class="stats-title">ความคืบหน้า</h2>
+      <span class="muted" id="statsRange"></span>
+    </div>
+
+    <div class="stat-tiles" id="statTiles"></div>
+
+    <div class="panel chart-card">
+      <div class="chart-head">
+        <h3>ความแม่นยำ 14 วันล่าสุด</h3>
+        <span class="muted" id="chartCaption"></span>
+      </div>
+      <div class="acc-chart" id="accChart"></div>
+    </div>
+
+    <div class="panel">
+      <h3>ความแม่นยำตามระดับ</h3>
+      <div class="level-bars" id="accLevels"></div>
+    </div>
+
+    <div class="panel">
+      <div class="chart-head">
+        <h3>คำที่ต้องทบทวน</h3>
+        <span class="muted" id="reviewMeta"></span>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+      <div class="game-foot"><button class="btn primary" id="reviewStart">ทบทวนคำที่ผิด</button></div>
+    </div>
+
+    <div class="panel">
+      <div class="chart-head">
+        <h3>ประวัติข้อผิดพลาดล่าสุด</h3>
+        <span class="muted">บันทึกทุกครั้งที่ตอบผิด</span>
+      </div>
+      <div class="wrong-list" id="wrongList"></div>
+    </div>
+
+    <div class="panel">
+      <div class="chart-head">
+        <h3>ความสำเร็จ</h3>
+        <span class="muted" id="badgeMeta"></span>
+      </div>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </div>
+
+    <div class="danger-zone">
+      <button class="btn danger small" id="resetBtn">ล้างความคืบหน้าทั้งหมด</button>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="รายละเอียดคำศัพท์">
+    <button class="modal-close" id="modalClose" aria-label="ปิด">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="fx-layer" id="fx" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span class="toast-icon" id="toastIcon">🏅</span>
+  <div class="toast-body"><strong id="toastTitle"></strong><span id="toastSub"></span></div>
+</div>
+
+<script src="assets/words.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
